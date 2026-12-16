@@ -49,6 +49,9 @@ module Bandwidth
 
     attr_accessor :stir_shaken
 
+    # The STIR/SHAKEN `Identity` header value for the inbound call, including its `info`, `alg` and `ppt` parameters. Only present when the [Inbound Transit Identity Header Service](https://www.bandwidth.com/support/en/articles/12823012-stir-shaken-transit-identity-header-services) is turned on for the Location of the called telephone number and the call was signed by the originating carrier. If the call has more than one `Identity` header, only the first is included.
+    attr_accessor :identity
+
     # The value of the `User-To-User` header to send within the initial `INVITE`. Must include the encoding parameter as specified in RFC 7433. Only `base64`, `jwt` and `hex` encoding are currently allowed. This value, including the encoding specifier, may not exceed 256 characters.
     attr_accessor :uui
 
@@ -95,6 +98,7 @@ module Bandwidth
         :'start_time' => :'startTime',
         :'diversion' => :'diversion',
         :'stir_shaken' => :'stirShaken',
+        :'identity' => :'identity',
         :'uui' => :'uui',
         :'sip_call_id' => :'sipCallId',
         :'sip_headers' => :'sipHeaders'
@@ -126,6 +130,7 @@ module Bandwidth
         :'start_time' => :'Time',
         :'diversion' => :'Diversion',
         :'stir_shaken' => :'StirShaken',
+        :'identity' => :'String',
         :'uui' => :'String',
         :'sip_call_id' => :'String',
         :'sip_headers' => :'Hash<String, String>'
@@ -135,6 +140,7 @@ module Bandwidth
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'identity',
       ])
     end
 
@@ -200,6 +206,10 @@ module Bandwidth
 
       if attributes.key?(:'stir_shaken')
         self.stir_shaken = attributes[:'stir_shaken']
+      end
+
+      if attributes.key?(:'identity')
+        self.identity = attributes[:'identity']
       end
 
       if attributes.key?(:'uui')
@@ -268,6 +278,7 @@ module Bandwidth
           start_time == o.start_time &&
           diversion == o.diversion &&
           stir_shaken == o.stir_shaken &&
+          identity == o.identity &&
           uui == o.uui &&
           sip_call_id == o.sip_call_id &&
           sip_headers == o.sip_headers
@@ -282,7 +293,7 @@ module Bandwidth
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [event_type, event_time, account_id, application_id, from, to, direction, call_id, call_url, start_time, diversion, stir_shaken, uui, sip_call_id, sip_headers].hash
+      [event_type, event_time, account_id, application_id, from, to, direction, call_id, call_url, start_time, diversion, stir_shaken, identity, uui, sip_call_id, sip_headers].hash
     end
 
     # Builds the object from hash
