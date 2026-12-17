@@ -117,9 +117,9 @@ module Bandwidth
         :'phone_number' => :'String',
         :'resubmit_allowed' => :'Boolean',
         :'status' => :'String',
-        :'decision_source' => :'DecisionSource',
-        :'verification_status' => :'VerificationStatus',
-        :'submission_status' => :'SubmissionStatus',
+        :'decision_source' => :'DecisionSourceEnum',
+        :'verification_status' => :'VerificationStatusEnum',
+        :'submission_status' => :'SubmissionStatusEnum',
         :'blocked' => :'Boolean',
         :'blocked_reason' => :'String'
       }

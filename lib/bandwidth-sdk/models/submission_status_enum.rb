@@ -14,7 +14,7 @@ require 'date'
 require 'time'
 
 module Bandwidth
-  class SubmissionStatus
+  class SubmissionStatusEnum
     PENDING = 'PENDING'.freeze
     APPROVED = 'APPROVED'.freeze
     REJECTED = 'REJECTED'.freeze
@@ -35,8 +35,8 @@ module Bandwidth
     # @param [String] The enum value in the form of the string
     # @return [String] The enum value
     def build_from_hash(value)
-      return value if SubmissionStatus.all_vars.include?(value)
-      raise "Invalid ENUM value #{value} for class #SubmissionStatus"
+      return value if SubmissionStatusEnum.all_vars.include?(value)
+      raise "Invalid ENUM value #{value} for class #SubmissionStatusEnum"
     end
   end
 end

@@ -14,7 +14,7 @@ require 'date'
 require 'time'
 
 module Bandwidth
-  class VerificationStatus
+  class VerificationStatusEnum
     VERIFIED = 'VERIFIED'.freeze
     UNVERIFIED = 'UNVERIFIED'.freeze
 
@@ -33,8 +33,8 @@ module Bandwidth
     # @param [String] The enum value in the form of the string
     # @return [String] The enum value
     def build_from_hash(value)
-      return value if VerificationStatus.all_vars.include?(value)
-      raise "Invalid ENUM value #{value} for class #VerificationStatus"
+      return value if VerificationStatusEnum.all_vars.include?(value)
+      raise "Invalid ENUM value #{value} for class #VerificationStatusEnum"
     end
   end
 end

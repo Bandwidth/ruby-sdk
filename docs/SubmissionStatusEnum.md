@@ -1,4 +1,4 @@
-# Bandwidth::SubmissionStatus
+# Bandwidth::SubmissionStatusEnum
 
 ## Properties
 
@@ -10,6 +10,6 @@
 ```ruby
 require 'bandwidth-sdk'
 
-instance = Bandwidth::SubmissionStatus.new()
+instance = Bandwidth::SubmissionStatusEnum.new()
 ```
 

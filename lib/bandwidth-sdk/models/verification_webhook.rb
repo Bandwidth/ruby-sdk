@@ -83,9 +83,9 @@ module Bandwidth
         :'account_id' => :'String',
         :'phone_number' => :'String',
         :'status' => :'TfvCallbackStatusEnum',
-        :'decision_source' => :'DecisionSource',
-        :'verification_status' => :'VerificationStatus',
-        :'submission_status' => :'SubmissionStatus',
+        :'decision_source' => :'DecisionSourceEnum',
+        :'verification_status' => :'VerificationStatusEnum',
+        :'submission_status' => :'SubmissionStatusEnum',
         :'internal_ticket_number' => :'String'
       }
     end

@@ -1,4 +1,4 @@
-# Bandwidth::DecisionSource
+# Bandwidth::VerificationStatusEnum
 
 ## Properties
 
@@ -10,6 +10,6 @@
 ```ruby
 require 'bandwidth-sdk'
 
-instance = Bandwidth::DecisionSource.new()
+instance = Bandwidth::VerificationStatusEnum.new()
 ```
 

@@ -14,7 +14,7 @@ require 'date'
 require 'time'
 
 module Bandwidth
-  class DecisionSource
+  class DecisionSourceEnum
     BANDWIDTH = 'BANDWIDTH'.freeze
     PARTNER = 'PARTNER'.freeze
 
@@ -33,8 +33,8 @@ module Bandwidth
     # @param [String] The enum value in the form of the string
     # @return [String] The enum value
     def build_from_hash(value)
-      return value if DecisionSource.all_vars.include?(value)
-      raise "Invalid ENUM value #{value} for class #DecisionSource"
+      return value if DecisionSourceEnum.all_vars.include?(value)
+      raise "Invalid ENUM value #{value} for class #DecisionSourceEnum"
     end
   end
 end

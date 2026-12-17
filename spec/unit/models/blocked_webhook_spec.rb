@@ -5,6 +5,9 @@ describe Bandwidth::BlockedWebhook do
     account_id: '9900000',
     phone_number: '+18005551234',
     status: 'VERIFIED',
+    decision_source: 'BANDWIDTH',
+    verification_status: 'VERIFIED',
+    submission_status: 'APPROVED',
     internal_ticket_number: 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee',
     blocked: true,
     blocked_reason: 'spam'
@@ -31,8 +34,12 @@ describe Bandwidth::BlockedWebhook do
   end
 
   describe '#openapi_nullable' do
-    it 'expects nullable attributes to be an empty set' do
-      expect(Bandwidth::BlockedWebhook.openapi_nullable).to eq(Set.new([]))
+    it 'expects nullable attributes to be the set of nullable fields' do
+      expect(Bandwidth::BlockedWebhook.openapi_nullable).to eq(Set.new([
+        :'decision_source',
+        :'verification_status',
+        :'submission_status'
+      ]))
     end
   end
 
@@ -42,6 +49,9 @@ describe Bandwidth::BlockedWebhook do
         accountId: '9900000',
         phoneNumber: '+18005551234',
         status: 'VERIFIED',
+        decisionSource: 'BANDWIDTH',
+        verificationStatus: 'VERIFIED',
+        submissionStatus: 'APPROVED',
         internalTicketNumber: 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee',
         blocked: true,
         blockedReason: 'spam'
@@ -50,6 +60,9 @@ describe Bandwidth::BlockedWebhook do
       expect(blocked_webhook_from_hash.account_id).to eq('9900000')
       expect(blocked_webhook_from_hash.phone_number).to eq('+18005551234')
       expect(blocked_webhook_from_hash.status).to eq('VERIFIED')
+      expect(blocked_webhook_from_hash.decision_source).to eq('BANDWIDTH')
+      expect(blocked_webhook_from_hash.verification_status).to eq('VERIFIED')
+      expect(blocked_webhook_from_hash.submission_status).to eq('APPROVED')
       expect(blocked_webhook_from_hash.internal_ticket_number).to eq('aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee')
       expect(blocked_webhook_from_hash.blocked).to eq(true)
       expect(blocked_webhook_from_hash.blocked_reason).to eq('spam')
@@ -58,7 +71,7 @@ describe Bandwidth::BlockedWebhook do
 
   describe '#to_s' do
     it 'returns a string representation of the object' do
-      expect(blocked_webhook_values.to_s).to eq({ :accountId => '9900000', :phoneNumber => '+18005551234', :status => 'VERIFIED', :internalTicketNumber => 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee', :blocked => true, :blockedReason => 'spam' }.to_s)
+      expect(blocked_webhook_values.to_s).to eq({ :accountId => '9900000', :phoneNumber => '+18005551234', :status => 'VERIFIED', :decisionSource => 'BANDWIDTH', :verificationStatus => 'VERIFIED', :submissionStatus => 'APPROVED', :internalTicketNumber => 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee', :blocked => true, :blockedReason => 'spam' }.to_s)
     end
   end
 
@@ -75,6 +88,9 @@ describe Bandwidth::BlockedWebhook do
         accountId: '9900000',
         phoneNumber: '+18005551234',
         status: 'VERIFIED',
+        decisionSource: 'BANDWIDTH',
+        verificationStatus: 'VERIFIED',
+        submissionStatus: 'APPROVED',
         internalTicketNumber: 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee',
         blocked: true,
         blockedReason: 'spam'

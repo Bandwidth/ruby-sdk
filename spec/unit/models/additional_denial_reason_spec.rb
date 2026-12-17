@@ -8,7 +8,8 @@ describe Bandwidth::AdditionalDenialReason do
   let(:additional_denial_reason_values) { Bandwidth::AdditionalDenialReason.new({
     status_code: 200,
     reason: 'reason text',
-    resubmit_allowed: true
+    resubmit_allowed: true,
+    rejection_code: 'TF-200'
   }) }
 
   describe '#initialize' do
@@ -32,8 +33,8 @@ describe Bandwidth::AdditionalDenialReason do
   end
 
   describe '#openapi_nullable' do
-    it 'expects nullable attributes to be an empty set' do
-      expect(Bandwidth::AdditionalDenialReason.openapi_nullable).to eq(Set.new([]))
+    it 'expects nullable attributes to be rejection_code' do
+      expect(Bandwidth::AdditionalDenialReason.openapi_nullable).to eq(Set.new([:'rejection_code']))
     end
   end
 
@@ -42,18 +43,20 @@ describe Bandwidth::AdditionalDenialReason do
       additional_denial_reason_from_hash = Bandwidth::AdditionalDenialReason.build_from_hash({
         statusCode: 200,
         reason: 'reason text',
-        resubmitAllowed: true
+        resubmitAllowed: true,
+        rejectionCode: 'TF-200'
       })
       expect(additional_denial_reason_from_hash).to be_instance_of(Bandwidth::AdditionalDenialReason)
       expect(additional_denial_reason_from_hash.status_code).to eq(200)
       expect(additional_denial_reason_from_hash.reason).to eq('reason text')
       expect(additional_denial_reason_from_hash.resubmit_allowed).to eq(true)
+      expect(additional_denial_reason_from_hash.rejection_code).to eq('TF-200')
     end
   end
 
   describe '#to_s' do
     it 'returns a string representation of the object' do
-      expect(additional_denial_reason_values.to_s).to eq({ :statusCode => 200, :reason => 'reason text', :resubmitAllowed => true }.to_s)
+      expect(additional_denial_reason_values.to_s).to eq({ :statusCode => 200, :reason => 'reason text', :resubmitAllowed => true, :rejectionCode => 'TF-200' }.to_s)
     end
   end
 
@@ -74,7 +77,8 @@ describe Bandwidth::AdditionalDenialReason do
       expect(additional_denial_reason_values.to_body).to eq({
         statusCode: 200,
         reason: 'reason text',
-        resubmitAllowed: true
+        resubmitAllowed: true,
+        rejectionCode: 'TF-200'
       })
     end
   end
