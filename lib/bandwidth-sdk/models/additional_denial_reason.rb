@@ -24,12 +24,16 @@ module Bandwidth
     # Whether a Toll-Free Verification request qualifies for resubmission via PUT.
     attr_accessor :resubmit_allowed
 
+    # Code for the denial reason, as a string.  - Codes from Bandwidth's review have a `TF-` prefix (for example, `TF-4001`). - Codes from Bandwidth's third-party verification partner have no prefix (for example, `4001` or `1101`).  The numeric part matches the integer denial code returned alongside it.  For a list of rejection codes and what they mean, see [Bandwidth Toll-Free Vetting Rejection Reasons](https://www.bandwidth.com/support/en/articles/18182873-bandwidth-toll-free-vetting-rejection-reasons).  **This field will be present starting February 2, 2027.**
+    attr_accessor :rejection_code
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'status_code' => :'statusCode',
         :'reason' => :'reason',
-        :'resubmit_allowed' => :'resubmitAllowed'
+        :'resubmit_allowed' => :'resubmitAllowed',
+        :'rejection_code' => :'rejectionCode'
       }
     end
 
@@ -48,13 +52,15 @@ module Bandwidth
       {
         :'status_code' => :'Integer',
         :'reason' => :'String',
-        :'resubmit_allowed' => :'Boolean'
+        :'resubmit_allowed' => :'Boolean',
+        :'rejection_code' => :'String'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'rejection_code'
       ])
     end
 
@@ -90,6 +96,10 @@ module Bandwidth
         self.resubmit_allowed = attributes[:'resubmit_allowed']
       else
         self.resubmit_allowed = nil
+      end
+
+      if attributes.key?(:'rejection_code')
+        self.rejection_code = attributes[:'rejection_code']
       end
     end
 
@@ -160,7 +170,8 @@ module Bandwidth
       self.class == o.class &&
           status_code == o.status_code &&
           reason == o.reason &&
-          resubmit_allowed == o.resubmit_allowed
+          resubmit_allowed == o.resubmit_allowed &&
+          rejection_code == o.rejection_code
     end
 
     # @see the `==` method
@@ -172,7 +183,7 @@ module Bandwidth
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [status_code, reason, resubmit_allowed].hash
+      [status_code, reason, resubmit_allowed, rejection_code].hash
     end
 
     # Builds the object from hash

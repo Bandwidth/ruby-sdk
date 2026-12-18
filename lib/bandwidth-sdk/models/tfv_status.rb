@@ -29,11 +29,20 @@ module Bandwidth
     # Reason code for denial.
     attr_accessor :denial_status_code
 
+    # Code for the denial reason, as a string.  - Codes from Bandwidth's review have a `TF-` prefix (for example, `TF-4001`). - Codes from Bandwidth's third-party verification partner have no prefix (for example, `4001` or `1101`).  The numeric part matches the integer denial code returned alongside it.  For a list of rejection codes and what they mean, see [Bandwidth Toll-Free Vetting Rejection Reasons](https://www.bandwidth.com/support/en/articles/18182873-bandwidth-toll-free-vetting-rejection-reasons).  **This field will be present starting February 2, 2027.**
+    attr_accessor :rejection_code
+
     # An optional list of denial reasons in addition to declineReasonDescription when multiple reasons apply.
     attr_accessor :additional_denial_reasons
 
     # Whether a Toll-Free Verification request qualifies for resubmission via PUT.
     attr_accessor :resubmit_allowed
+
+    attr_accessor :decision_source
+
+    attr_accessor :verification_status
+
+    attr_accessor :submission_status
 
     # Date and time the verification request was created.
     attr_accessor :created_date_time
@@ -82,8 +91,12 @@ module Bandwidth
         :'internal_ticket_number' => :'internalTicketNumber',
         :'decline_reason_description' => :'declineReasonDescription',
         :'denial_status_code' => :'denialStatusCode',
+        :'rejection_code' => :'rejectionCode',
         :'additional_denial_reasons' => :'additionalDenialReasons',
         :'resubmit_allowed' => :'resubmitAllowed',
+        :'decision_source' => :'decisionSource',
+        :'verification_status' => :'verificationStatus',
+        :'submission_status' => :'submissionStatus',
         :'created_date_time' => :'createdDateTime',
         :'modified_date_time' => :'modifiedDateTime',
         :'submission' => :'submission',
@@ -111,8 +124,12 @@ module Bandwidth
         :'internal_ticket_number' => :'String',
         :'decline_reason_description' => :'String',
         :'denial_status_code' => :'Integer',
+        :'rejection_code' => :'String',
         :'additional_denial_reasons' => :'Array<AdditionalDenialReason>',
         :'resubmit_allowed' => :'Boolean',
+        :'decision_source' => :'DecisionSourceEnum',
+        :'verification_status' => :'VerificationStatusEnum',
+        :'submission_status' => :'SubmissionStatusEnum',
         :'created_date_time' => :'Time',
         :'modified_date_time' => :'Time',
         :'submission' => :'TfvSubmissionInfo',
@@ -126,7 +143,11 @@ module Bandwidth
     def self.openapi_nullable
       Set.new([
         :'denial_status_code',
+        :'rejection_code',
         :'additional_denial_reasons',
+        :'decision_source',
+        :'verification_status',
+        :'submission_status',
         :'cv_token'
       ])
     end
@@ -167,6 +188,10 @@ module Bandwidth
         self.denial_status_code = attributes[:'denial_status_code']
       end
 
+      if attributes.key?(:'rejection_code')
+        self.rejection_code = attributes[:'rejection_code']
+      end
+
       if attributes.key?(:'additional_denial_reasons')
         if (value = attributes[:'additional_denial_reasons']).is_a?(Array)
           self.additional_denial_reasons = value
@@ -175,6 +200,18 @@ module Bandwidth
 
       if attributes.key?(:'resubmit_allowed')
         self.resubmit_allowed = attributes[:'resubmit_allowed']
+      end
+
+      if attributes.key?(:'decision_source')
+        self.decision_source = attributes[:'decision_source']
+      end
+
+      if attributes.key?(:'verification_status')
+        self.verification_status = attributes[:'verification_status']
+      end
+
+      if attributes.key?(:'submission_status')
+        self.submission_status = attributes[:'submission_status']
       end
 
       if attributes.key?(:'created_date_time')
@@ -290,8 +327,12 @@ module Bandwidth
           internal_ticket_number == o.internal_ticket_number &&
           decline_reason_description == o.decline_reason_description &&
           denial_status_code == o.denial_status_code &&
+          rejection_code == o.rejection_code &&
           additional_denial_reasons == o.additional_denial_reasons &&
           resubmit_allowed == o.resubmit_allowed &&
+          decision_source == o.decision_source &&
+          verification_status == o.verification_status &&
+          submission_status == o.submission_status &&
           created_date_time == o.created_date_time &&
           modified_date_time == o.modified_date_time &&
           submission == o.submission &&
@@ -309,7 +350,7 @@ module Bandwidth
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [phone_number, status, internal_ticket_number, decline_reason_description, denial_status_code, additional_denial_reasons, resubmit_allowed, created_date_time, modified_date_time, submission, blocked, blocked_reason, cv_token].hash
+      [phone_number, status, internal_ticket_number, decline_reason_description, denial_status_code, rejection_code, additional_denial_reasons, resubmit_allowed, decision_source, verification_status, submission_status, created_date_time, modified_date_time, submission, blocked, blocked_reason, cv_token].hash
     end
 
     # Builds the object from hash

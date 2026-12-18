@@ -7,14 +7,14 @@
 | **business_address** | [**Address**](Address.md) |  |  |
 | **business_contact** | [**Contact**](Contact.md) |  |  |
 | **message_volume** | **Integer** | Estimated monthly volume of messages from the toll-free number. |  |
-| **use_case** | **String** | The category of the use case. |  |
+| **use_case** | **String** | The category of the use case. Must be a single value that exactly matches one of the values returned by &#x60;GET /tollFreeVerification/useCases&#x60;. Starting February 2, 2027, requests with a value that is not on that list will be rejected. |  |
 | **use_case_summary** | **String** | A general idea of the use case and customer. |  |
 | **production_message_content** | **String** | Example of message content. |  |
 | **opt_in_workflow** | [**OptInWorkflow**](OptInWorkflow.md) |  |  |
 | **additional_information** | **String** | Any additional information. | [optional] |
 | **isv_reseller** | **String** | ISV name. | [optional] |
-| **privacy_policy_url** | **String** | The Toll-Free Verification request privacy policy URL. | [optional] |
-| **terms_and_conditions_url** | **String** | The Toll-Free Verification request terms and conditions policy URL. | [optional] |
+| **privacy_policy_url** | **String** | The Toll-Free Verification request privacy policy URL. This field will become required in February 2027. | [optional] |
+| **terms_and_conditions_url** | **String** | The Toll-Free Verification request terms and conditions policy URL. This field will become required in February 2027. | [optional] |
 | **business_dba** | **String** | The company &#39;Doing Business As&#39;. | [optional] |
 | **business_registration_number** | **String** | Government-issued business identifying number.  **As of October 19th, 2026 this field is required when &#x60;businessEntityType&#x60; is _not_ &#x60;SOLE_PROPRIETOR&#x60;. If this field is provided, &#x60;businessRegistrationType&#x60; and &#x60;businessRegistrationIssuingCountry&#x60; are also required.**  | [optional] |
 | **business_registration_type** | [**BusinessRegistrationTypeEnum**](BusinessRegistrationTypeEnum.md) |  | [optional] |

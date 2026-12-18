@@ -8,10 +8,14 @@ describe Bandwidth::VerificationDenialWebhook do
     ],
     decline_reason_description: 'The reason for declining',
     denial_status_code: 100,
+    rejection_code: 'TF-100',
     internal_ticket_number: '8c8f33f8-0d72-43c8-8b6c-1da8f0a9e6b3',
     phone_number: '+18005554321',
     resubmit_allowed: true,
     status: 'UNVERIFIED',
+    decision_source: 'PARTNER',
+    verification_status: 'UNVERIFIED',
+    submission_status: 'REJECTED',
     blocked: false,
     blocked_reason: 'The reason for blocking'
   }) }
@@ -37,8 +41,13 @@ describe Bandwidth::VerificationDenialWebhook do
   end
 
   describe '#openapi_nullable' do
-    it 'expects nullable attributes to be an empty set' do
-      expect(Bandwidth::VerificationDenialWebhook.openapi_nullable).to eq(Set.new([]))
+    it 'expects nullable attributes to be the set of nullable fields' do
+      expect(Bandwidth::VerificationDenialWebhook.openapi_nullable).to eq(Set.new([
+        :'rejection_code',
+        :'decision_source',
+        :'verification_status',
+        :'submission_status'
+      ]))
     end
   end
 
@@ -49,10 +58,14 @@ describe Bandwidth::VerificationDenialWebhook do
         additionalDenialReasons: [{ statusCode: 100, reason: 'reason text', resubmitAllowed: true }],
         declineReasonDescription: 'The reason for declining',
         denialStatusCode: 100,
+        rejectionCode: 'TF-100',
         internalTicketNumber: '8c8f33f8-0d72-43c8-8b6c-1da8f0a9e6b3',
         phoneNumber: '+18005554321',
         resubmitAllowed: true,
         status: 'UNVERIFIED',
+        decisionSource: 'PARTNER',
+        verificationStatus: 'UNVERIFIED',
+        submissionStatus: 'REJECTED',
         blocked: false,
         blockedReason: 'The reason for blocking'
       })
@@ -62,10 +75,14 @@ describe Bandwidth::VerificationDenialWebhook do
       expect(verification_denial_webhook_from_hash.additional_denial_reasons.first).to be_instance_of(Bandwidth::AdditionalDenialReason)
       expect(verification_denial_webhook_from_hash.decline_reason_description).to eq('The reason for declining')
       expect(verification_denial_webhook_from_hash.denial_status_code).to eq(100)
+      expect(verification_denial_webhook_from_hash.rejection_code).to eq('TF-100')
       expect(verification_denial_webhook_from_hash.internal_ticket_number).to eq('8c8f33f8-0d72-43c8-8b6c-1da8f0a9e6b3')
       expect(verification_denial_webhook_from_hash.phone_number).to eq('+18005554321')
       expect(verification_denial_webhook_from_hash.resubmit_allowed).to eq(true)
       expect(verification_denial_webhook_from_hash.status).to eq('UNVERIFIED')
+      expect(verification_denial_webhook_from_hash.decision_source).to eq('PARTNER')
+      expect(verification_denial_webhook_from_hash.verification_status).to eq('UNVERIFIED')
+      expect(verification_denial_webhook_from_hash.submission_status).to eq('REJECTED')
       expect(verification_denial_webhook_from_hash.blocked).to eq(false)
       expect(verification_denial_webhook_from_hash.blocked_reason).to eq('The reason for blocking')
     end
@@ -73,7 +90,7 @@ describe Bandwidth::VerificationDenialWebhook do
 
   describe '#to_s' do
     it 'returns a string representation of the object' do
-      expect(verification_denial_webhook_values.to_s).to eq({ :accountId => '9900000', :additionalDenialReasons => [{ :statusCode => 100, :reason => 'reason text', :resubmitAllowed => true }], :declineReasonDescription => 'The reason for declining', :denialStatusCode => 100, :internalTicketNumber => '8c8f33f8-0d72-43c8-8b6c-1da8f0a9e6b3', :phoneNumber => '+18005554321', :resubmitAllowed => true, :status => 'UNVERIFIED', :blocked => false, :blockedReason => 'The reason for blocking' }.to_s)
+      expect(verification_denial_webhook_values.to_s).to eq({ :accountId => '9900000', :additionalDenialReasons => [{ :statusCode => 100, :reason => 'reason text', :resubmitAllowed => true }], :declineReasonDescription => 'The reason for declining', :denialStatusCode => 100, :rejectionCode => 'TF-100', :internalTicketNumber => '8c8f33f8-0d72-43c8-8b6c-1da8f0a9e6b3', :phoneNumber => '+18005554321', :resubmitAllowed => true, :status => 'UNVERIFIED', :decisionSource => 'PARTNER', :verificationStatus => 'UNVERIFIED', :submissionStatus => 'REJECTED', :blocked => false, :blockedReason => 'The reason for blocking' }.to_s)
     end
   end
 
@@ -91,10 +108,14 @@ describe Bandwidth::VerificationDenialWebhook do
         additionalDenialReasons: [{ statusCode: 100, reason: 'reason text', resubmitAllowed: true }],
         declineReasonDescription: 'The reason for declining',
         denialStatusCode: 100,
+        rejectionCode: 'TF-100',
         internalTicketNumber: '8c8f33f8-0d72-43c8-8b6c-1da8f0a9e6b3',
         phoneNumber: '+18005554321',
         resubmitAllowed: true,
         status: 'UNVERIFIED',
+        decisionSource: 'PARTNER',
+        verificationStatus: 'UNVERIFIED',
+        submissionStatus: 'REJECTED',
         blocked: false,
         blockedReason: 'The reason for blocking'
       })
