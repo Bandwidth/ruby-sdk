@@ -324,8 +324,8 @@ module Bandwidth
         invalid_properties.push('invalid value for "production_message_content", production_message_content cannot be nil.')
       end
 
-      if @production_message_content.to_s.length > 500
-        invalid_properties.push('invalid value for "production_message_content", the character length must be smaller than or equal to 500.')
+      if @production_message_content.to_s.length > 1000
+        invalid_properties.push('invalid value for "production_message_content", the character length must be smaller than or equal to 1000.')
       end
 
       if @production_message_content.to_s.length < 0
@@ -403,7 +403,7 @@ module Bandwidth
       return false if @use_case_summary.to_s.length > 500
       return false if @use_case_summary.to_s.length < 0
       return false if @production_message_content.nil?
-      return false if @production_message_content.to_s.length > 500
+      return false if @production_message_content.to_s.length > 1000
       return false if @production_message_content.to_s.length < 0
       return false if @opt_in_workflow.nil?
       return false if !@additional_information.nil? && @additional_information.to_s.length > 500
@@ -502,8 +502,8 @@ module Bandwidth
         fail ArgumentError, 'production_message_content cannot be nil'
       end
 
-      if production_message_content.to_s.length > 500
-        fail ArgumentError, 'invalid value for "production_message_content", the character length must be smaller than or equal to 500.'
+      if production_message_content.to_s.length > 1000
+        fail ArgumentError, 'invalid value for "production_message_content", the character length must be smaller than or equal to 1000.'
       end
 
       if production_message_content.to_s.length < 0

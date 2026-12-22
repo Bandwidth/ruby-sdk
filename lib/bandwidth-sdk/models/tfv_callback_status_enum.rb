@@ -17,9 +17,10 @@ module Bandwidth
   class TfvCallbackStatusEnum
     VERIFIED = 'VERIFIED'.freeze
     UNVERIFIED = 'UNVERIFIED'.freeze
+    BW_VETTING_SUCCESS = 'BW_VETTING_SUCCESS'.freeze
 
     def self.all_vars
-      @all_vars ||= [VERIFIED, UNVERIFIED].freeze
+      @all_vars ||= [VERIFIED, UNVERIFIED, BW_VETTING_SUCCESS].freeze
     end
 
     # Builds the enum from string

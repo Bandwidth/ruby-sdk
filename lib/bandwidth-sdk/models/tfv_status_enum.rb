@@ -18,9 +18,10 @@ module Bandwidth
     VERIFIED = 'VERIFIED'.freeze
     UNVERIFIED = 'UNVERIFIED'.freeze
     PENDING = 'PENDING'.freeze
+    BW_VETTING_SUCCESS = 'BW_VETTING_SUCCESS'.freeze
 
     def self.all_vars
-      @all_vars ||= [VERIFIED, UNVERIFIED, PENDING].freeze
+      @all_vars ||= [VERIFIED, UNVERIFIED, PENDING, BW_VETTING_SUCCESS].freeze
     end
 
     # Builds the enum from string
