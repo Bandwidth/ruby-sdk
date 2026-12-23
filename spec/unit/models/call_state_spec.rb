@@ -15,6 +15,7 @@ describe Bandwidth::CallState do
       'attestationIndicator': 'A',
       'originatingId': 'abc123'
     },
+    requested_attestation_level: Bandwidth::AttestationLevelEnum::A,
     identity: 'eyJhbGciOiJFUzI1NiI',
     enqueued_time: '2022-06-16T13:15:07.160Z',
     start_time: '2022-06-16T13:15:07.160Z',
@@ -51,6 +52,7 @@ describe Bandwidth::CallState do
       expect(Bandwidth::CallState.openapi_nullable).to eq(Set.new([
         :'parent_call_id',
         :'stir_shaken',
+        :'requested_attestation_level',
         :'identity',
         :'enqueued_time',
         :'start_time',
@@ -79,6 +81,7 @@ describe Bandwidth::CallState do
           'attestationIndicator': 'A',
           'originatingId': 'abc123'
         },
+        requestedAttestationLevel: 'A',
         identity: 'eyJhbGciOiJFUzI1NiI',
         enqueuedTime: '2022-06-16T13:15:07.160Z',
         startTime: '2022-06-16T13:15:07.160Z',
@@ -103,6 +106,7 @@ describe Bandwidth::CallState do
         'attestationIndicator' => 'A',
         'originatingId' => 'abc123'
       })
+      expect(call_state_from_hash.requested_attestation_level).to eq(Bandwidth::AttestationLevelEnum::A)
       expect(call_state_from_hash.identity).to eq('eyJhbGciOiJFUzI1NiI')
       expect(call_state_from_hash.enqueued_time).to eq(Time.parse('2022-06-16T13:15:07.160Z'))
       expect(call_state_from_hash.start_time).to eq(Time.parse('2022-06-16T13:15:07.160Z'))
@@ -117,7 +121,7 @@ describe Bandwidth::CallState do
 
   describe '#to_s' do
     it 'returns a string representation of the object' do
-      expect(call_state_values.to_s).to eq({ :applicationId => '04e88489-df02-4e34-a0ee-27a91849555f', :accountId => '9900000', :callId => 'c-15ac29a2-1331029c-2cb0-4a07-b215-b22865662d85', :parentCallId => 'c-25ac29a2-1331029c-2cb0-4a07-b215-b22865662d85', :to => '+19195551234', :from => '+19195554321', :direction => 'inbound', :state => 'disconnected', :stirShaken => { :verstat => 'TN-Verification-Passed', :attestationIndicator => 'A', :originatingId => 'abc123' }, :identity => 'eyJhbGciOiJFUzI1NiI', :enqueuedTime => '2022-06-16T13:15:07.160Z', :startTime => '2022-06-16T13:15:07.160Z', :answerTime => '2022-06-16T13:15:18.126Z', :endTime => '2022-06-16T13:15:18.314Z', :disconnectCause => 'hangup', :errorMessage => nil, :errorId => nil, :lastUpdate => '2022-06-16T13:15:18.314Z' }.to_s)
+      expect(call_state_values.to_s).to eq({ :applicationId => '04e88489-df02-4e34-a0ee-27a91849555f', :accountId => '9900000', :callId => 'c-15ac29a2-1331029c-2cb0-4a07-b215-b22865662d85', :parentCallId => 'c-25ac29a2-1331029c-2cb0-4a07-b215-b22865662d85', :to => '+19195551234', :from => '+19195554321', :direction => 'inbound', :state => 'disconnected', :stirShaken => { :verstat => 'TN-Verification-Passed', :attestationIndicator => 'A', :originatingId => 'abc123' }, :requestedAttestationLevel => 'A', :identity => 'eyJhbGciOiJFUzI1NiI', :enqueuedTime => '2022-06-16T13:15:07.160Z', :startTime => '2022-06-16T13:15:07.160Z', :answerTime => '2022-06-16T13:15:18.126Z', :endTime => '2022-06-16T13:15:18.314Z', :disconnectCause => 'hangup', :errorMessage => nil, :errorId => nil, :lastUpdate => '2022-06-16T13:15:18.314Z' }.to_s)
     end
   end
 
@@ -144,6 +148,7 @@ describe Bandwidth::CallState do
           'attestationIndicator': 'A',
           'originatingId': 'abc123'
         },
+        requestedAttestationLevel: 'A',
         identity: 'eyJhbGciOiJFUzI1NiI',
         enqueuedTime: '2022-06-16T13:15:07.160Z',
         startTime: '2022-06-16T13:15:07.160Z',

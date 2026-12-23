@@ -41,7 +41,10 @@ module Bandwidth
     # For inbound calls, the Bandwidth STIR/SHAKEN implementation will verify the information provided in the inbound invite request `Identity` header. The verification status is stored in the call state `stirShaken` property as follows.  | Property          | Description | |:------------------|:------------| | verstat | (optional) The verification status indicating whether the verification was successful or not. Possible values are `TN-Validation-Passed` or `TN-Validation-Failed`. | | attestationIndicator | (optional) The attestation level verified by Bandwidth. Possible values are `A` (full), `B` (partial) or `C` (gateway). | | originatingId | (optional) A unique origination identifier. |  Note that these are common properties but that the `stirShaken` object is free form and can contain other key-value pairs.  More information: [Understanding STIR/SHAKEN](https://www.bandwidth.com/regulations/stir-shaken).
     attr_accessor :stir_shaken
 
-    # The value of the `Identity` header from the inbound invite request. Only present for inbound calls and if the account is configured to forward this header.
+    # The `requestedAttestationLevel` provided in the Create Call request or the [`<Transfer>`](/docs/voice/bxml/transfer) verb that created this call, if any. This is the level you requested, which can differ from the level the call is ultimately signed with.
+    attr_accessor :requested_attestation_level
+
+    # The `Identity` header value associated with the call. For inbound calls, this is the value of the `Identity` header from the inbound invite request, present only if the account is configured to forward this header. For outbound calls, this is the `identity` value provided in the Create Call request or the [`<Transfer>`](/docs/voice/bxml/transfer) verb that created this call, if any.
     attr_accessor :identity
 
     # The time this call was placed in queue.
@@ -102,6 +105,7 @@ module Bandwidth
         :'direction' => :'direction',
         :'state' => :'state',
         :'stir_shaken' => :'stirShaken',
+        :'requested_attestation_level' => :'requestedAttestationLevel',
         :'identity' => :'identity',
         :'enqueued_time' => :'enqueuedTime',
         :'start_time' => :'startTime',
@@ -136,6 +140,7 @@ module Bandwidth
         :'direction' => :'CallDirectionEnum',
         :'state' => :'String',
         :'stir_shaken' => :'Hash<String, String>',
+        :'requested_attestation_level' => :'AttestationLevelEnum',
         :'identity' => :'String',
         :'enqueued_time' => :'Time',
         :'start_time' => :'Time',
@@ -153,6 +158,7 @@ module Bandwidth
       Set.new([
         :'parent_call_id',
         :'stir_shaken',
+        :'requested_attestation_level',
         :'identity',
         :'enqueued_time',
         :'start_time',
@@ -216,6 +222,10 @@ module Bandwidth
         if (value = attributes[:'stir_shaken']).is_a?(Hash)
           self.stir_shaken = value
         end
+      end
+
+      if attributes.key?(:'requested_attestation_level')
+        self.requested_attestation_level = attributes[:'requested_attestation_level']
       end
 
       if attributes.key?(:'identity')
@@ -284,6 +294,7 @@ module Bandwidth
           direction == o.direction &&
           state == o.state &&
           stir_shaken == o.stir_shaken &&
+          requested_attestation_level == o.requested_attestation_level &&
           identity == o.identity &&
           enqueued_time == o.enqueued_time &&
           start_time == o.start_time &&
@@ -304,7 +315,7 @@ module Bandwidth
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [application_id, account_id, call_id, parent_call_id, to, from, direction, state, stir_shaken, identity, enqueued_time, start_time, answer_time, end_time, disconnect_cause, error_message, error_id, last_update].hash
+      [application_id, account_id, call_id, parent_call_id, to, from, direction, state, stir_shaken, requested_attestation_level, identity, enqueued_time, start_time, answer_time, end_time, disconnect_cause, error_message, error_id, last_update].hash
     end
 
     # Builds the object from hash
