@@ -169,8 +169,8 @@ describe Bandwidth::TfvSubmissionInfo do
       }.to raise_error(ArgumentError, 'production_message_content cannot be nil')
 
       expect {
-        Bandwidth::TfvSubmissionInfo.new({ production_message_content: 'a' * 501 })
-      }.to raise_error(ArgumentError, 'invalid value for "production_message_content", the character length must be smaller than or equal to 500.')
+        Bandwidth::TfvSubmissionInfo.new({ production_message_content: 'a' * 1001 })
+      }.to raise_error(ArgumentError, 'invalid value for "production_message_content", the character length must be smaller than or equal to 1000.')
     end
 
     it '#additional_information=' do
