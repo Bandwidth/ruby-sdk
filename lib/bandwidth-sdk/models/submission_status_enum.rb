@@ -19,9 +19,10 @@ module Bandwidth
     APPROVED = 'APPROVED'.freeze
     REJECTED = 'REJECTED'.freeze
     BW_VETTING_SUCCESS = 'BW_VETTING_SUCCESS'.freeze
+    PARTNER_REVIEW = 'PARTNER_REVIEW'.freeze
 
     def self.all_vars
-      @all_vars ||= [PENDING, APPROVED, REJECTED, BW_VETTING_SUCCESS].freeze
+      @all_vars ||= [PENDING, APPROVED, REJECTED, BW_VETTING_SUCCESS, PARTNER_REVIEW].freeze
     end
 
     # Builds the enum from string
