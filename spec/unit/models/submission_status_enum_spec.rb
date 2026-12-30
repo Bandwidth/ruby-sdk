@@ -16,6 +16,10 @@ describe Bandwidth::SubmissionStatusEnum do
     it 'defines BW_VETTING_SUCCESS' do
       expect(Bandwidth::SubmissionStatusEnum::BW_VETTING_SUCCESS).to eq('BW_VETTING_SUCCESS')
     end
+
+    it 'defines PARTNER_REVIEW' do
+      expect(Bandwidth::SubmissionStatusEnum::PARTNER_REVIEW).to eq('PARTNER_REVIEW')
+    end
   end
 
   describe '.all_vars' do
@@ -24,7 +28,8 @@ describe Bandwidth::SubmissionStatusEnum do
         'PENDING',
         'APPROVED',
         'REJECTED',
-        'BW_VETTING_SUCCESS'
+        'BW_VETTING_SUCCESS',
+        'PARTNER_REVIEW'
       ])
     end
   end
@@ -35,6 +40,7 @@ describe Bandwidth::SubmissionStatusEnum do
       expect(Bandwidth::SubmissionStatusEnum.build_from_hash('APPROVED')).to eq('APPROVED')
       expect(Bandwidth::SubmissionStatusEnum.build_from_hash('REJECTED')).to eq('REJECTED')
       expect(Bandwidth::SubmissionStatusEnum.build_from_hash('BW_VETTING_SUCCESS')).to eq('BW_VETTING_SUCCESS')
+      expect(Bandwidth::SubmissionStatusEnum.build_from_hash('PARTNER_REVIEW')).to eq('PARTNER_REVIEW')
     end
 
     it 'raises an error for an invalid enum value' do
